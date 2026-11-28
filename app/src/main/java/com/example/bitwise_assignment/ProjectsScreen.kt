@@ -1,4 +1,3 @@
-
 package com.example.bitwise_assignment
 
 import androidx.compose.foundation.BorderStroke
@@ -109,7 +108,7 @@ fun ProjectsScreen(
                     Spacer(Modifier.height(4.dp))
 
                     Text(
-                        "Materi & kalkulator interaktif (Pencabangan, GeoMath & Bilangan)",
+                        "Materi & kalkulator interaktif (Pencabangan, GeoMath, Bilangan & Sorting)",
                         fontSize = 13.sp,
                         color = TextGray
                     )
@@ -304,6 +303,78 @@ private fun ArrowCardButton() {
 }
 
 // ======================================
+// REUSABLE SORTING MENU CARD
+// ======================================
+
+@Composable
+private fun SortingMenuCard(
+    symbol: String,
+    title: String,
+    description: String,
+    onClick: () -> Unit
+) {
+
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = CardBgColor
+        ),
+        border = BorderStroke(1.dp, BorderColor),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(18.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Purple.copy(alpha = 0.15f)),
+                contentAlignment = Alignment.Center
+            ) {
+
+                Text(
+                    text = symbol,
+                    fontSize = if (symbol.length > 1) 16.sp else 28.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Purple
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 14.dp)
+            ) {
+
+                Text(
+                    title,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextDark
+                )
+
+                Spacer(Modifier.height(4.dp))
+
+                Text(
+                    description,
+                    fontSize = 13.sp,
+                    color = TextGray
+                )
+            }
+
+            ArrowCardButton()
+        }
+    }
+}
+
+// ======================================
 // LEARNING MENU SCREEN
 // ======================================
 
@@ -312,7 +383,8 @@ fun LearningMenuScreen(
     onBranchingClick: () -> Unit,
     onGeometryClick: () -> Unit,
     onNumberClick: (String) -> Unit,
-    onSortingClick: () -> Unit,
+    onSortNumberClick: () -> Unit,
+    onSortLetterClick: () -> Unit,
     onBack: () -> Unit
 ) {
 
@@ -454,70 +526,23 @@ fun LearningMenuScreen(
 
         Spacer(Modifier.height(14.dp))
 
-        // ==================================
-        // CARD 7: SORTING (BARU)
-        // ==================================
+        // CARD 7: SORTING ANGKA
+        SortingMenuCard(
+            symbol = "123",
+            title = "Sorting Angka",
+            description = "Urutkan angka dengan Bubble, Selection, Insertion, Merge & Quick Sort",
+            onClick = onSortNumberClick
+        )
 
-        Card(
-            onClick = onSortingClick,
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = CardBgColor
-            ),
-            border = BorderStroke(1.dp, BorderColor),
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        Spacer(Modifier.height(14.dp))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(18.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-
-                // ICON SORTING
-                Box(
-                    modifier = Modifier
-                        .size(56.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(Purple.copy(alpha = 0.15f)),
-                    contentAlignment = Alignment.Center
-                ) {
-
-                    Text(
-                        text = "↕",
-                        fontSize = 32.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Purple
-                    )
-                }
-
-                // DESKRIPSI
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(horizontal = 14.dp)
-                ) {
-
-                    Text(
-                        "Sorting",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = TextDark
-                    )
-
-                    Spacer(Modifier.height(4.dp))
-
-                    Text(
-                        "Praktikum algoritma Bubble, Selection, Insertion, Merge & Quick Sort",
-                        fontSize = 13.sp,
-                        color = TextGray
-                    )
-                }
-
-                ArrowCardButton()
-            }
-        }
+        // CARD 8: SORTING HURUF
+        SortingMenuCard(
+            symbol = "ABC",
+            title = "Sorting Huruf",
+            description = "Urutkan huruf A–Z dengan 5 algoritma sorting",
+            onClick = onSortLetterClick
+        )
 
         Spacer(Modifier.height(16.dp))
     }

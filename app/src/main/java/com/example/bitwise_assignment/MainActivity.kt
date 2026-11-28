@@ -1,4 +1,3 @@
-
 package com.example.bitwise_assignment
 
 import android.os.Bundle
@@ -256,9 +255,12 @@ fun AppNavigation() {
                                 navController.navigate("explore/number/$type")
                             },
 
-                            // BARU: SORTING
-                            onSortingClick = {
-                                navController.navigate("explore/sorting")
+                            onSortNumberClick = {
+                                navController.navigate("explore/sorting/number")
+                            },
+
+                            onSortLetterClick = {
+                                navController.navigate("explore/sorting/letter")
                             },
 
                             onBack = {
@@ -268,12 +270,25 @@ fun AppNavigation() {
                     }
 
                     // ==================================
-                    // SORTING
+                    // SORTING ANGKA
                     // ==================================
 
-                    composable("explore/sorting") {
+                    composable("explore/sorting/number") {
 
-                        SortingScreen(
+                        NumberSortScreen(
+                            onBack = {
+                                navController.popBackStack()
+                            }
+                        )
+                    }
+
+                    // ==================================
+                    // SORTING HURUF
+                    // ==================================
+
+                    composable("explore/sorting/letter") {
+
+                        LetterSortScreen(
                             onBack = {
                                 navController.popBackStack()
                             }
