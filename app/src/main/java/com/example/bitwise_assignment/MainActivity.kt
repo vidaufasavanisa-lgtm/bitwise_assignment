@@ -1,3 +1,4 @@
+
 package com.example.bitwise_assignment
 
 import android.os.Bundle
@@ -31,6 +32,7 @@ import com.example.bitwise_assignment.games.JetpackScreen
 import com.example.bitwise_assignment.ui.theme.Bitwise_assignmentTheme
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -40,6 +42,10 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+// ======================================
+// BOTTOM NAVIGATION
+// ======================================
 
 data class BottomNavItem(
     val route: String,
@@ -54,11 +60,21 @@ val bottomNavItems = listOf(
     BottomNavItem("settings", "Settings", Icons.Default.Settings)
 )
 
+// ======================================
+// APP NAVIGATION
+// ======================================
+
 @Composable
 fun AppNavigation() {
-    var isDarkTheme by remember { mutableStateOf(false) }
 
-    CompositionLocalProvider(LocalDarkTheme provides isDarkTheme) {
+    var isDarkTheme by remember {
+        mutableStateOf(false)
+    }
+
+    CompositionLocalProvider(
+        LocalDarkTheme provides isDarkTheme
+    ) {
+
         Bitwise_assignmentTheme(darkTheme = isDarkTheme) {
 
             val navController = rememberNavController()
@@ -66,9 +82,10 @@ fun AppNavigation() {
             val navBackStackEntry by
             navController.currentBackStackEntryAsState()
 
-            val currentRoute = navBackStackEntry?.destination?.route
+            val currentRoute =
+                navBackStackEntry?.destination?.route
 
-            // Bottom navigation disembunyikan pada halaman permainan
+            // Bottom navigation disembunyikan pada halaman tertentu
             val showBottomBar = currentRoute != null &&
                     currentRoute != "quiz" &&
                     currentRoute != "kuesioner" &&
@@ -77,18 +94,24 @@ fun AppNavigation() {
 
             Scaffold(
                 containerColor = BgColor,
+
                 bottomBar = {
+
                     if (showBottomBar) {
+
                         NavigationBar(
                             containerColor = if (isDarkTheme)
                                 Color(0xFF21132C)
                             else
                                 Color.White,
+
                             contentColor = TextDark
                         ) {
+
                             bottomNavItems.forEach { item ->
 
                                 val selected = when (item.route) {
+
                                     "home" ->
                                         currentRoute == "home" ||
                                                 currentRoute.startsWith("profile/")
@@ -109,32 +132,41 @@ fun AppNavigation() {
                                 }
 
                                 NavigationBarItem(
+
                                     icon = {
                                         Icon(
                                             item.icon,
                                             contentDescription = item.title
                                         )
                                     },
+
                                     label = {
                                         Text(
                                             item.title,
                                             fontWeight = FontWeight.SemiBold
                                         )
                                     },
+
                                     selected = selected,
+
                                     onClick = {
+
                                         if (!selected) {
+
                                             navController.navigate(item.route) {
+
                                                 popUpTo(
                                                     navController.graph.startDestinationId
                                                 ) {
                                                     saveState = true
                                                 }
+
                                                 launchSingleTop = true
                                                 restoreState = true
                                             }
                                         }
                                     },
+
                                     colors = NavigationBarItemDefaults.colors(
                                         selectedIconColor = Color.White,
                                         selectedTextColor = Purple,
@@ -147,6 +179,7 @@ fun AppNavigation() {
                         }
                     }
                 }
+
             ) { innerPadding ->
 
                 NavHost(
@@ -155,8 +188,12 @@ fun AppNavigation() {
                     modifier = Modifier.padding(innerPadding)
                 ) {
 
+                    // ==================================
                     // HOME
+                    // ==================================
+
                     composable("home") {
+
                         HomeScreen(
                             onMemberClick = { id ->
                                 navController.navigate("profile/$id")
@@ -164,49 +201,91 @@ fun AppNavigation() {
                         )
                     }
 
+                    // ==================================
                     // ABOUT
+                    // ==================================
+
                     composable("about") {
+
                         PlaceholderScreen("About Screen")
                     }
 
+                    // ==================================
                     // EXPLORE
+                    // ==================================
+
                     composable("explore") {
+
                         ProjectsScreen(
+
                             onLearningClick = {
                                 navController.navigate("explore/learning")
                             },
+
                             onQuizClick = {
                                 navController.navigate("quiz")
                             },
+
                             onQuestionnaireClick = {
                                 navController.navigate("kuesioner")
                             },
+
                             onGamesClick = {
                                 navController.navigate("explore/games")
                             }
                         )
                     }
 
+                    // ==================================
                     // LEARNING MENU
+                    // ==================================
+
                     composable("explore/learning") {
+
                         LearningMenuScreen(
+
                             onBranchingClick = {
                                 navController.navigate("explore/branching")
                             },
+
                             onGeometryClick = {
                                 navController.navigate("explore/geometry")
                             },
+
                             onNumberClick = { type ->
                                 navController.navigate("explore/number/$type")
                             },
+
+                            // BARU: SORTING
+                            onSortingClick = {
+                                navController.navigate("explore/sorting")
+                            },
+
                             onBack = {
                                 navController.popBackStack()
                             }
                         )
                     }
 
+                    // ==================================
+                    // SORTING
+                    // ==================================
+
+                    composable("explore/sorting") {
+
+                        SortingScreen(
+                            onBack = {
+                                navController.popBackStack()
+                            }
+                        )
+                    }
+
+                    // ==================================
                     // BRANCHING
+                    // ==================================
+
                     composable("explore/branching") {
+
                         BranchingScreen(
                             onBack = {
                                 navController.popBackStack()
@@ -214,8 +293,12 @@ fun AppNavigation() {
                         )
                     }
 
+                    // ==================================
                     // GEOMETRY
+                    // ==================================
+
                     composable("explore/geometry") {
+
                         GeometryFormulasScreen(
                             onBack = {
                                 navController.popBackStack()
@@ -223,14 +306,20 @@ fun AppNavigation() {
                         )
                     }
 
-                    // NUMBER DETAIL (bulat / ganjil / fibonacci / prima)
+                    // ==================================
+                    // NUMBER DETAIL
+                    // bulat / ganjil / fibonacci / prima
+                    // ==================================
+
                     composable(
                         route = "explore/number/{type}",
+
                         arguments = listOf(
                             navArgument("type") {
                                 type = NavType.StringType
                             }
                         )
+
                     ) { backStackEntry ->
 
                         val type =
@@ -244,25 +333,34 @@ fun AppNavigation() {
                         )
                     }
 
-                    // =========================
+                    // ==================================
                     // GAMES MENU
-                    // =========================
+                    // ==================================
+
                     composable("explore/games") {
+
                         GamesScreen(
+
                             onTebakAngka = {
                                 navController.navigate("games/tebak-angka")
                             },
+
                             onTicTacToe = {
                                 navController.navigate("games/tic-tac-toe")
                             },
+
                             onFoxAdventure = {
                                 navController.navigate("games/jetpack")
                             }
                         )
                     }
 
+                    // ==================================
                     // GAME: TEBAK ANGKA
+                    // ==================================
+
                     composable("games/tebak-angka") {
+
                         TebakAngkaScreen(
                             onBack = {
                                 navController.popBackStack()
@@ -270,8 +368,12 @@ fun AppNavigation() {
                         )
                     }
 
+                    // ==================================
                     // GAME: TIC TAC TOE
+                    // ==================================
+
                     composable("games/tic-tac-toe") {
+
                         TicTacToeScreen(
                             onBack = {
                                 navController.popBackStack()
@@ -279,8 +381,12 @@ fun AppNavigation() {
                         )
                     }
 
+                    // ==================================
                     // GAME: JETPACK
+                    // ==================================
+
                     composable("games/jetpack") {
+
                         JetpackScreen(
                             onBack = {
                                 navController.popBackStack()
@@ -288,8 +394,12 @@ fun AppNavigation() {
                         )
                     }
 
+                    // ==================================
                     // KUESIONER
+                    // ==================================
+
                     composable("kuesioner") {
+
                         QuestionnaireScreen(
                             onBack = {
                                 navController.popBackStack()
@@ -297,28 +407,40 @@ fun AppNavigation() {
                         )
                     }
 
+                    // ==================================
                     // QUIZ MENU
+                    // ==================================
+
                     composable("quiz") {
+
                         QuizMenuScreen(
+
                             onSegmentClick = { segmentId ->
+
                                 navController.navigate(
                                     "quiz/segment/$segmentId"
                                 )
                             },
+
                             onBack = {
                                 navController.popBackStack()
                             }
                         )
                     }
 
+                    // ==================================
                     // QUIZ PLAY
+                    // ==================================
+
                     composable(
                         route = "quiz/segment/{segmentId}",
+
                         arguments = listOf(
                             navArgument("segmentId") {
                                 type = NavType.IntType
                             }
                         )
+
                     ) { backStackEntry ->
 
                         val segmentId =
@@ -332,8 +454,12 @@ fun AppNavigation() {
                         )
                     }
 
+                    // ==================================
                     // QUIZ ADMIN
+                    // ==================================
+
                     composable("quiz/admin") {
+
                         QuizAdminScreen(
                             onBack = {
                                 navController.popBackStack()
@@ -341,27 +467,39 @@ fun AppNavigation() {
                         )
                     }
 
+                    // ==================================
                     // SETTINGS
+                    // ==================================
+
                     composable("settings") {
+
                         MenuScreen(
+
                             isDarkTheme = isDarkTheme,
+
                             onToggleTheme = {
                                 isDarkTheme = it
                             },
+
                             onAdminClick = {
                                 navController.navigate("quiz/admin")
                             }
                         )
                     }
 
+                    // ==================================
                     // PROFILE
+                    // ==================================
+
                     composable(
                         route = "profile/{id}",
+
                         arguments = listOf(
                             navArgument("id") {
                                 type = NavType.IntType
                             }
                         )
+
                     ) { backStackEntry ->
 
                         val id =
@@ -380,9 +518,9 @@ fun AppNavigation() {
     }
 }
 
-// =========================
+// ======================================
 // SETTINGS SCREEN
-// =========================
+// ======================================
 
 @Composable
 fun MenuScreen(
@@ -390,6 +528,7 @@ fun MenuScreen(
     onToggleTheme: (Boolean) -> Unit,
     onAdminClick: () -> Unit
 ) {
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -397,13 +536,17 @@ fun MenuScreen(
             .statusBarsPadding()
             .padding(16.dp)
     ) {
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
+
             verticalAlignment = Alignment.CenterVertically,
+
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+
             Text(
                 "Dark Mode",
                 fontSize = 18.sp,
@@ -414,16 +557,21 @@ fun MenuScreen(
             Switch(
                 checked = isDarkTheme,
                 onCheckedChange = onToggleTheme,
+
                 colors = SwitchDefaults.colors(
+
                     checkedThumbColor = if (isDarkTheme)
                         Color(0xFFFFF9FF)
                     else
                         Color.White,
+
                     checkedTrackColor = Purple,
+
                     uncheckedThumbColor = if (isDarkTheme)
                         Color(0xFF9A8BB5)
                     else
                         Color.Gray,
+
                     uncheckedTrackColor = if (isDarkTheme)
                         Color(0xFF21132C)
                     else
@@ -436,14 +584,18 @@ fun MenuScreen(
 
         Button(
             onClick = onAdminClick,
+
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
+
             colors = ButtonDefaults.buttonColors(
                 containerColor = Purple
             ),
+
             shape = RoundedCornerShape(12.dp)
         ) {
+
             Text(
                 "Statistik",
                 color = Color.White,
@@ -453,12 +605,13 @@ fun MenuScreen(
     }
 }
 
-// =========================
+// ======================================
 // PLACEHOLDER SCREEN
-// =========================
+// ======================================
 
 @Composable
 fun PlaceholderScreen(title: String) {
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -466,10 +619,12 @@ fun PlaceholderScreen(title: String) {
             .statusBarsPadding()
             .padding(16.dp)
     ) {
+
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
+
             Text(
                 title,
                 style = MaterialTheme.typography.headlineMedium,
