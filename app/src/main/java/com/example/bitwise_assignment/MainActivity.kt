@@ -5,6 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -27,14 +33,15 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.bitwise_assignment.games.JetpackScreen
 import com.example.bitwise_assignment.ui.theme.Bitwise_assignmentTheme
+import androidx.compose.material.icons.filled.Checklist
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        UserProfileManager.init(this)
 
         setContent {
             AppNavigation()
@@ -54,8 +61,9 @@ data class BottomNavItem(
 
 val bottomNavItems = listOf(
     BottomNavItem("home", "Home", Icons.Default.Home),
-    BottomNavItem("about", "About", Icons.Default.Info),
+    BottomNavItem("todo", "ToDo", Icons.Default.Checklist),
     BottomNavItem("explore", "Explore", Icons.Default.Explore),
+    BottomNavItem("about", "About", Icons.Default.Info),
     BottomNavItem("settings", "Settings", Icons.Default.Settings)
 )
 
@@ -201,6 +209,19 @@ fun AppNavigation() {
                     }
 
                     // ==================================
+                    // TODO LIST (ROOM DATABASE)
+                    // ==================================
+
+                    composable("todo") {
+
+                        TodoListScreen(
+                            onSettingsClick = {
+                                navController.navigate("settings")
+                            }
+                        )
+                    }
+
+                    // ==================================
                     // ABOUT
                     // ==================================
 
@@ -231,6 +252,10 @@ fun AppNavigation() {
 
                             onGamesClick = {
                                 navController.navigate("explore/games")
+                            },
+
+                            onTodoClick = {
+                                navController.navigate("todo")
                             }
                         )
                     }
@@ -544,6 +569,9 @@ fun MenuScreen(
     onAdminClick: () -> Unit
 ) {
 
+    val context = LocalContext.current
+    val selectedProfileId = UserProfileManager.activeProfileId
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -551,6 +579,85 @@ fun MenuScreen(
             .statusBarsPadding()
             .padding(16.dp)
     ) {
+
+        Text(
+            text = "Pilih Profil",
+            fontSize = 20.sp,
+            color = TextDark,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+        )
+
+        Text(
+            text = "Pilih anggota yang sedang menggunakan Bitwise.",
+            fontSize = 13.sp,
+            color = MutedText,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+
+        Spacer(Modifier.height(8.dp))
+
+        MemberData.members.forEach { member ->
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 5.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(
+                            id = if (member.photoResId != 0) member.photoResId else R.drawable.logo
+                        ),
+                        contentDescription = "Foto ${member.nickname}",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(CircleShape)
+                    )
+
+                    Spacer(Modifier.width(12.dp))
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = member.nickname,
+                            fontWeight = FontWeight.Bold,
+                            color = TextDark
+                        )
+                        Text(
+                            text = member.fullName,
+                            fontSize = 11.sp,
+                            color = MutedText
+                        )
+                    }
+
+                    if (selectedProfileId == member.id) {
+                        Text(
+                            text = "Aktif",
+                            color = Purple,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
+                        )
+                    } else {
+                        TextButton(
+                            onClick = {
+                                UserProfileManager.setSelectedProfile(context, member.id)
+                            }
+                        ) {
+                            Text("Pilih", color = Purple)
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
 
         Row(
             modifier = Modifier

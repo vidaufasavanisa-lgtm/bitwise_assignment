@@ -3,7 +3,6 @@ package com.example.bitwise_assignment
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,6 +10,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SportsEsports
+import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -39,7 +39,8 @@ fun ProjectsScreen(
     onLearningClick: () -> Unit,
     onQuizClick: () -> Unit,
     onQuestionnaireClick: () -> Unit,
-    onGamesClick: () -> Unit
+    onGamesClick: () -> Unit,
+    onTodoClick: (() -> Unit)? = null
 ) {
 
     Column(
@@ -267,6 +268,68 @@ fun ProjectsScreen(
 
                     Text(
                         "Belajar sambil bermain melalui berbagai game interaktif",
+                        fontSize = 13.sp,
+                        color = TextGray
+                    )
+                }
+
+                ArrowCardButton()
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+
+        // 5. TODO LIST (ROOM DATABASE)
+        Card(
+            onClick = { onTodoClick?.invoke() },
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = CardBgColor
+            ),
+            border = BorderStroke(1.dp, BorderColor),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0xFF7C4DFF).copy(alpha = 0.15f)),
+                    contentAlignment = Alignment.Center
+                ) {
+
+                    Icon(
+                        imageVector = Icons.Default.Checklist,
+                        contentDescription = "ToDo List",
+                        tint = Color(0xFF7C4DFF),
+                        modifier = Modifier.size(32.dp)
+                    )
+                }
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 14.dp)
+                ) {
+
+                    Text(
+                        "ToDo List",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextDark
+                    )
+
+                    Spacer(Modifier.height(4.dp))
+
+                    Text(
+                        "Kelola daftar tugas harian menggunakan SQLite Room Database",
                         fontSize = 13.sp,
                         color = TextGray
                     )
