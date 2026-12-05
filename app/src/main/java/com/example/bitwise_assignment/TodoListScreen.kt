@@ -47,9 +47,6 @@ import java.util.Locale
 import com.example.bitwise_assignment.R
 import com.example.bitwise_assignment.UserProfileManager
 
-// ======================================
-// PALET WARNA HAMPIR IDENTIK DENGAN REFERENSI
-// ======================================
 private val PrimaryPurple = Color(0xFF7A44EC)
 private val LightPurplePill = Color(0xFFEDE8FD)
 private val DarkPurpleText = Color(0xFF1E1735)
@@ -58,7 +55,6 @@ private val BackgroundLavender = Color(0xFFF6F4FD)
 private val CardBorderColor = Color(0xFFEBE6FC)
 private val TodoCardWhiteBg = Color.White
 private val DeleteRed = Color(0xFFE53935)
-
 
 private val IndonesianLocale = Locale("id", "ID")
 
