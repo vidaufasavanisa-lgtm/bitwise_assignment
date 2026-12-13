@@ -1,5 +1,5 @@
 
-package com.example.bitwise_assignment.games
+package com.example.bitwise_assignment
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
@@ -27,13 +27,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.example.bitwise_assignment.BgColor
-import com.example.bitwise_assignment.CardBgColor
-import com.example.bitwise_assignment.BorderColor
-import com.example.bitwise_assignment.LocalDarkTheme
-import com.example.bitwise_assignment.Purple
-import com.example.bitwise_assignment.TextDark
-import com.example.bitwise_assignment.TextGray
 import com.example.bitwise_assignment.FoxMascot
 import com.example.bitwise_assignment.FoxMood
 import kotlinx.coroutines.delay
