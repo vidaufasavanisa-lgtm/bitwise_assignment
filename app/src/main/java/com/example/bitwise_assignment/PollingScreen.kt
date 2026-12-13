@@ -75,7 +75,10 @@ fun PollingScreen(
 
                 // ---- 1. KELAS ----
                 PollLabel("1. Kelas")
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                     PollingStore.kelasList.forEach { k ->
                         PollChip(k, kelas == k) { kelas = k; success = false }
                     }
@@ -112,7 +115,10 @@ fun PollingScreen(
 
                 // ---- 4. UKURAN BAJU ----
                 PollLabel("4. Ukuran Baju")
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                     PollingStore.bajuList.forEach { b ->
                         PollChip(b, baju == b) { baju = b; success = false }
                     }
