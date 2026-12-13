@@ -3,6 +3,7 @@ package com.example.bitwise_assignment
 import android.app.Application
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,25 +36,20 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
-import com.example.bitwise_assignment.R
-import com.example.bitwise_assignment.UserProfileManager
 
 private val PrimaryPurple = Color(0xFF7A44EC)
 private val LightPurplePill = Color(0xFFEDE8FD)
 private val DarkPurpleText = Color(0xFF1E1735)
 private val MutedPurpleText = Color(0xFF7D7595)
-private val BackgroundLavender = Color(0xFFF6F4FD)
-private val CardBorderColor = Color(0xFFEBE6FC)
-private val TodoCardWhiteBg = Color.White
 private val DeleteRed = Color(0xFFE53935)
 
 private val IndonesianLocale = Locale("id", "ID")
@@ -107,7 +103,7 @@ fun TodoListScreen(
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = BackgroundLavender
+        color = BgColor
     ) {
         when (activeScreenState) {
             "ADD" -> {
@@ -242,7 +238,7 @@ private fun MainTodoListContent(
     val avatarRes = if (activeMember.photoResId != 0) activeMember.photoResId else R.drawable.logo
 
     Scaffold(
-        containerColor = BackgroundLavender,
+        containerColor = BgColor,
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onAddClick,
@@ -262,10 +258,18 @@ private fun MainTodoListContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 20.dp)
+                .padding(
+                    top = 16.dp,
+                    start = 16.dp,
+                    end = 16.dp,
+                    bottom = innerPadding.calculateBottomPadding()
+                )
         ) {
-            Spacer(modifier = Modifier.height(16.dp))
+
+            // APP HEADER (Logo Bitwise)
+            AppHeader()
+
+            Spacer(Modifier.height(30.dp))
 
             // 1. TOP HEADER (Avatar, Hi [Nickname]!, Settings Icon)
             Row(
@@ -311,7 +315,8 @@ private fun MainTodoListContent(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(Color.White)
+                        .background(CardBgColor)
+                        .border(1.dp, BorderColor, CircleShape)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Settings,
@@ -500,13 +505,12 @@ private fun TodoCardItemReference(
     var showMenu by remember { mutableStateOf(false) }
 
     Card(
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = TodoCardWhiteBg),
+        onClick = onCardClick,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = CardBgColor),
+        border = BorderStroke(1.dp, BorderColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(1.dp, CardBorderColor, RoundedCornerShape(18.dp))
-            .clickable { onCardClick() }
+        modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
@@ -588,7 +592,7 @@ private fun TodoCardItemReference(
                 DropdownMenu(
                     expanded = showMenu,
                     onDismissRequest = { showMenu = false },
-                    modifier = Modifier.background(Color.White)
+                    modifier = Modifier.background(CardBgColor)
                 ) {
                     DropdownMenuItem(
                         text = { Text("Detail / Edit", color = DarkPurpleText) },
@@ -668,7 +672,9 @@ private fun EmptyStateFoxView(onAddClick: () -> Unit) {
             color = MutedPurpleText,
             lineHeight = 20.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -742,7 +748,6 @@ private fun AllTasksCompletedView(onAddClick: () -> Unit) {
 // ======================================
 // SCREEN 3 & 4: FORM TAMBAH / EDIT TASK
 // ======================================
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TaskFormScreen(
@@ -771,7 +776,7 @@ private fun TaskFormScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
-        containerColor = BackgroundLavender,
+        containerColor = BgColor,
         topBar = {
             TopAppBar(
                 title = {
@@ -863,10 +868,10 @@ private fun TaskFormScreen(
                 isError = errorMessage != null,
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedContainerColor = CardBgColor,
+                    unfocusedContainerColor = CardBgColor,
                     focusedBorderColor = PrimaryPurple,
-                    unfocusedBorderColor = CardBorderColor
+                    unfocusedBorderColor = BorderColor
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -920,10 +925,10 @@ private fun TaskFormScreen(
                 maxLines = 5,
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedContainerColor = CardBgColor,
+                    unfocusedContainerColor = CardBgColor,
                     focusedBorderColor = PrimaryPurple,
-                    unfocusedBorderColor = CardBorderColor
+                    unfocusedBorderColor = BorderColor
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -941,10 +946,10 @@ private fun TaskFormScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(Color.White)
+                        .background(CardBgColor)
                         .border(
                             1.dp,
-                            CardBorderColor,
+                            BorderColor,
                             RoundedCornerShape(14.dp)
                         )
                         .clickable {
@@ -1004,10 +1009,10 @@ private fun TaskFormScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(Color.White)
+                        .background(CardBgColor)
                         .border(
                             1.dp,
-                            CardBorderColor,
+                            BorderColor,
                             RoundedCornerShape(14.dp)
                         )
                         .clickable {
@@ -1137,7 +1142,7 @@ private fun TaskDetailDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
+        containerColor = CardBgColor,
         shape = RoundedCornerShape(20.dp),
         title = {
             Row(
@@ -1245,7 +1250,7 @@ private fun DeleteConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
+        containerColor = CardBgColor,
         shape = RoundedCornerShape(20.dp),
         title = {
             Text(
