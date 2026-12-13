@@ -42,6 +42,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         UserProfileManager.init(this)
+        PollingStore.init(this)
 
         setContent {
             AppNavigation()
@@ -120,15 +121,16 @@ fun AppNavigation() {
                                 val selected = when (item.route) {
 
                                     "home" ->
-                                        currentRoute == "home" ||
-                                                currentRoute.startsWith("profile/")
+                                        currentRoute == "home"
 
                                     "about" ->
-                                        currentRoute == "about"
+                                        currentRoute == "about" ||
+                                                currentRoute.startsWith("profile/")
 
                                     "explore" ->
                                         currentRoute == "explore" ||
-                                                currentRoute.startsWith("explore/")
+                                                currentRoute.startsWith("explore/") ||
+                                                currentRoute == "polling"
 
                                     "settings" ->
                                         currentRoute == "settings" ||
@@ -196,16 +198,12 @@ fun AppNavigation() {
                 ) {
 
                     // ==================================
-                    // HOME
+                    // HOME (DASHBOARD ANALITIK)
                     // ==================================
 
                     composable("home") {
 
-                        HomeScreen(
-                            onMemberClick = { id ->
-                                navController.navigate("profile/$id")
-                            }
-                        )
+                        DashboardScreen(onBack = null)
                     }
 
                     // ==================================
@@ -222,12 +220,16 @@ fun AppNavigation() {
                     }
 
                     // ==================================
-                    // ABOUT
+                    // ABOUT (STUDENT PROFILES / OUR PEOPLE)
                     // ==================================
 
                     composable("about") {
 
-                        PlaceholderScreen("About Screen")
+                        HomeScreen(
+                            onMemberClick = { id ->
+                                navController.navigate("profile/$id")
+                            }
+                        )
                     }
 
                     // ==================================
@@ -237,26 +239,12 @@ fun AppNavigation() {
                     composable("explore") {
 
                         ProjectsScreen(
-
-                            onLearningClick = {
-                                navController.navigate("explore/learning")
-                            },
-
-                            onQuizClick = {
-                                navController.navigate("quiz")
-                            },
-
-                            onQuestionnaireClick = {
-                                navController.navigate("kuesioner")
-                            },
-
-                            onGamesClick = {
-                                navController.navigate("explore/games")
-                            },
-
-                            onTodoClick = {
-                                navController.navigate("todo")
-                            }
+                            onLearningClick = { navController.navigate("explore/learning") },
+                            onQuizClick = { navController.navigate("quiz") },
+                            onQuestionnaireClick = { navController.navigate("kuesioner") },
+                            onGamesClick = { navController.navigate("explore/games") },
+                            onTodoClick = { navController.navigate("todo") },
+                            onPollingClick = { navController.navigate("polling") }
                         )
                     }
 
@@ -550,6 +538,14 @@ fun AppNavigation() {
                             onBack = {
                                 navController.popBackStack()
                             }
+                        )
+                    }
+
+                    // POLLING
+                    composable("polling") {
+                        PollingScreen(
+                            onOpenDashboard = { navController.navigate("home") },
+                            onBack = { navController.popBackStack() }
                         )
                     }
                 }
