@@ -73,7 +73,7 @@ fun AppHeader() {
                 withStyle(SpanStyle(color = TextDark)) { append("Bit") }
                 withStyle(SpanStyle(color = Purple)) { append("wise") }
             },
-            fontSize = 24.sp,
+            fontSize = 35.sp,
             fontWeight = FontWeight.ExtraBold
         )
         Image(
@@ -98,8 +98,7 @@ fun HomeScreen(onMemberClick: (Int) -> Unit) {
         columns = GridCells.Fixed(2),
         modifier = Modifier
             .fillMaxSize()
-            .background(BgColor)
-            .statusBarsPadding(),
+            .background(BgColor),
         contentPadding = PaddingValues(16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -108,12 +107,12 @@ fun HomeScreen(onMemberClick: (Int) -> Unit) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column {
                 AppHeader()
-                Spacer(Modifier.height(24.dp))
+                Spacer(Modifier.height(30.dp))
 
                 Text(
                     "STUDENT PROFILE",
                     color = Purple,
-                    fontSize = 12.sp,
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp
                 )
