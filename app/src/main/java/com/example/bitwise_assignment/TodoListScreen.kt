@@ -265,7 +265,6 @@ private fun MainTodoListContent(
                     bottom = innerPadding.calculateBottomPadding()
                 )
         ) {
-
             // APP HEADER (Logo Bitwise)
             AppHeader()
 
