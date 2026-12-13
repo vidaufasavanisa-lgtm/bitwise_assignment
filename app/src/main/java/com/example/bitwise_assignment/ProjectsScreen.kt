@@ -40,38 +40,32 @@ fun ProjectsScreen(
     onQuizClick: () -> Unit,
     onQuestionnaireClick: () -> Unit,
     onGamesClick: () -> Unit,
-    onTodoClick: (() -> Unit)? = null
+    onTodoClick: (() -> Unit)? = null,
+    onPollingClick: () -> Unit = {}
 ) {
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(BgColor)
-            .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .imePadding()
             .padding(16.dp)
     ) {
 
-        Spacer(Modifier.height(8.dp))
+        AppHeader()
+
+        Spacer(Modifier.height(30.dp))
 
         Text(
-            "Eksplorasi",
-            color = TextDark,
-            fontSize = 32.sp,
-            fontWeight = FontWeight.ExtraBold
+            "EXPLORE",
+            color = Purple,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp
         )
 
-        Spacer(Modifier.height(8.dp))
-
-        Text(
-            "Pilih aktivitas yang ingin kamu coba",
-            color = TextGray,
-            fontSize = 14.sp,
-            lineHeight = 20.sp
-        )
-
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
 
         // 1. LEARNING
         Card(
@@ -330,6 +324,54 @@ fun ProjectsScreen(
 
                     Text(
                         "Kelola daftar tugas harian menggunakan SQLite Room Database",
+                        fontSize = 13.sp,
+                        color = TextGray
+                    )
+                }
+
+                ArrowCardButton()
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+
+        // 6. POLLING KELAS
+        Card(
+            onClick = onPollingClick,
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = CardBgColor
+            ),
+            border = BorderStroke(1.dp, BorderColor),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+
+                PollingIllustration()
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 14.dp)
+                ) {
+
+                    Text(
+                        "Polling Kelas",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextDark
+                    )
+
+                    Spacer(Modifier.height(4.dp))
+
+                    Text(
+                        "Isi data berat, tinggi, ukuran baju & sepatu kelasmu",
                         fontSize = 13.sp,
                         color = TextGray
                     )
@@ -980,6 +1022,63 @@ private fun QuestionnaireIllustration(
                 size = Size(barWidth, h3),
                 cornerRadius = cornerRadius
             )
+        }
+    }
+}
+
+// ======================================
+// POLLING ILLUSTRATION
+// ======================================
+
+@Composable
+private fun PollingIllustration(
+    modifier: Modifier = Modifier
+) {
+
+    Box(
+        modifier = modifier
+            .size(56.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Purple.copy(alpha = 0.15f)),
+        contentAlignment = Alignment.Center
+    ) {
+
+        val color = Purple
+
+        Canvas(modifier = Modifier.size(32.dp)) {
+
+            val w = size.width
+            val h = size.height
+            val strokeW = 2.5.dp.toPx()
+
+            // papan polling
+            drawRoundRect(
+                color = color,
+                topLeft = Offset(w * 0.15f, h * 0.1f),
+                size = Size(w * 0.7f, h * 0.8f),
+                cornerRadius = CornerRadius(4.dp.toPx()),
+                style = Stroke(width = strokeW)
+            )
+
+            // 3 baris pilihan: titik + garis
+            val rows = listOf(0.3f, 0.5f, 0.7f)
+            val ends = listOf(0.72f, 0.6f, 0.68f)
+
+            rows.forEachIndexed { i, y ->
+                drawCircle(
+                    color = color,
+                    radius = 2.dp.toPx(),
+                    center = Offset(w * 0.29f, h * y)
+                )
+
+                drawLine(
+                    color,
+                    Offset(w * 0.4f, h * y),
+                    Offset(w * ends[i], h * y),
+                    strokeWidth = strokeW,
+                    cap = StrokeCap.Round
+                )
+            }
         }
     }
 }
