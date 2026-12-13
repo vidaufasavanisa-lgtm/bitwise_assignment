@@ -218,7 +218,7 @@ fun DashboardScreen(onBack: (() -> Unit)? = null) {
         Spacer(Modifier.height(14.dp))
 
         // ---------- 5. HORIZONTAL BAR: Jumlah per Ukuran Baju ----------
-        DashCard("#  Distribusi No. Baju") {
+        DashCard("#  Distribusi Ukuran Baju") {
             HorizontalBarChart(
                 labels = PollingStore.bajuList,
                 values = bajuCount
